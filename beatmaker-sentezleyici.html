@@ -587,7 +587,7 @@
         const presetSelect = document.getElementById("preset-select");
 
         function buildGrid() {
-            gridContainer.innerHTML = "";
+            gridContainer.replaceChildren();
             tracks.forEach(track => {
                 const row = document.createElement("div");
                 row.className = "track-row";
@@ -706,7 +706,12 @@
             const keyEl = document.createElement("div");
             keyEl.className = "key";
             keyEl.dataset.kbd = n.kbd.toLowerCase();
-            keyEl.innerHTML = `<span>${n.note}</span><span class="kbd">${n.kbd}</span>`;
+            const noteLabel = document.createElement("span");
+            noteLabel.textContent = n.note;
+            const keyLabel = document.createElement("span");
+            keyLabel.className = "kbd";
+            keyLabel.textContent = n.kbd;
+            keyEl.append(noteLabel, keyLabel);
             keyEl.addEventListener("mousedown", () => {
                 playSynthNote(n.freq);
                 keyEl.classList.add("pressed");
